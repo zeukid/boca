@@ -1,0 +1,140 @@
+<svg viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Segoe UI, system-ui, sans-serif">
+  <defs>
+    <style>
+      .fg{fill:#ededed} .dim{fill:#9b9ba4} .faint{fill:#6b6c75}
+      .blue{fill:#93b4f5} .green{fill:#3fb950} .amber{fill:#d29922}
+      .mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="760" rx="14" fill="#0a0a0b" stroke="#26282e"/>
+
+  <!-- Header -->
+  <line x1="0" y1="56" x2="1200" y2="56" stroke="#26282e"/>
+  <rect x="24" y="18" width="22" height="22" rx="5" fill="#fafafa"/>
+  <text x="35" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#0a0a0b">B</text>
+  <text x="58" y="34" font-size="15" font-weight="600" class="fg">Boca</text>
+  <text x="104" y="34" font-size="13" class="faint">Ideas to Code</text>
+  <circle cx="965" cy="28" r="4" class="green"/>
+  <text x="978" y="32" font-size="12" class="dim mono">gemma3:4b</text>
+  <rect x="1080" y="15" width="96" height="28" rx="6" fill="none" stroke="#34373f"/>
+  <text x="1128" y="33" text-anchor="middle" font-size="12" class="fg">Models</text>
+
+  <!-- Sidebar -->
+  <line x1="260" y1="56" x2="260" y2="760" stroke="#26282e"/>
+  <rect x="20" y="76" width="220" height="38" rx="6" fill="#fafafa"/>
+  <text x="130" y="100" text-anchor="middle" font-size="13" font-weight="600" fill="#0a0a0b">+  New project</text>
+
+  <rect x="14" y="128" width="232" height="46" rx="8" fill="#17181c" stroke="#26282e"/>
+  <text x="26" y="148" font-size="13" font-weight="500" class="fg">Task Manager</text>
+  <text x="220" y="148" text-anchor="end" font-size="11" class="green">Done</text>
+  <text x="26" y="165" font-size="11" class="faint">2026-06-14</text>
+
+  <rect x="14" y="178" width="232" height="46" rx="8" fill="none"/>
+  <text x="26" y="198" font-size="13" font-weight="500" class="dim">Inventory System</text>
+  <text x="220" y="198" text-anchor="end" font-size="11" class="amber">QA...</text>
+  <text x="26" y="215" font-size="11" class="faint">2026-06-14</text>
+
+  <rect x="14" y="228" width="232" height="46" rx="8" fill="none"/>
+  <text x="26" y="248" font-size="13" font-weight="500" class="dim">Blog Platform</text>
+  <text x="220" y="248" text-anchor="end" font-size="11" class="faint">Draft</text>
+  <text x="26" y="265" font-size="11" class="faint">2026-06-13</text>
+
+  <line x1="0" y1="716" x2="260" y2="716" stroke="#26282e"/>
+  <text x="20" y="740" font-size="12" class="faint">37 ratings</text>
+  <text x="240" y="740" text-anchor="end" font-size="12" class="dim">Export dataset ↓</text>
+
+  <!-- Main: Pipeline -->
+  <text x="288" y="92" font-size="11" font-weight="600" letter-spacing="1.5" class="faint">PIPELINE</text>
+
+  <!-- Agent cards -->
+  <!-- BA active -->
+  <rect x="288" y="106" width="208" height="92" rx="10" fill="#0e1626" stroke="#3b82f6"/>
+  <rect x="304" y="122" width="30" height="30" rx="6" fill="#17181c" stroke="#26282e"/>
+  <text x="319" y="142" text-anchor="middle" font-size="12" font-weight="600" class="dim">BA</text>
+  <text x="344" y="135" font-size="13" font-weight="600" class="fg">Business Analyst</text>
+  <text x="344" y="151" font-size="11" class="blue">Running...</text>
+  <text x="304" y="180" font-size="11" class="faint">Requirements → user stories</text>
+
+  <!-- Architect done -->
+  <rect x="508" y="106" width="208" height="92" rx="10" fill="#111214" stroke="#28492f"/>
+  <rect x="524" y="122" width="30" height="30" rx="6" fill="#17181c" stroke="#26282e"/>
+  <text x="539" y="142" text-anchor="middle" font-size="12" font-weight="600" class="dim">AR</text>
+  <text x="564" y="135" font-size="13" font-weight="600" class="fg">Architect</text>
+  <text x="564" y="151" font-size="11" class="green">Complete</text>
+  <text x="524" y="180" font-size="11" class="faint">System design + API spec</text>
+
+  <!-- Dev done -->
+  <rect x="728" y="106" width="208" height="92" rx="10" fill="#111214" stroke="#28492f"/>
+  <rect x="744" y="122" width="30" height="30" rx="6" fill="#17181c" stroke="#26282e"/>
+  <text x="759" y="142" text-anchor="middle" font-size="12" font-weight="600" class="dim">DV</text>
+  <text x="784" y="135" font-size="13" font-weight="600" class="fg">Developer</text>
+  <text x="784" y="151" font-size="11" class="green">Complete</text>
+  <text x="744" y="180" font-size="11" class="faint">Runnable application code</text>
+
+  <!-- QA done -->
+  <rect x="948" y="106" width="228" height="92" rx="10" fill="#111214" stroke="#28492f"/>
+  <rect x="964" y="122" width="30" height="30" rx="6" fill="#17181c" stroke="#26282e"/>
+  <text x="979" y="142" text-anchor="middle" font-size="12" font-weight="600" class="dim">QA</text>
+  <text x="1004" y="135" font-size="13" font-weight="600" class="fg">QA Engineer</text>
+  <text x="1004" y="151" font-size="11" class="green">Complete</text>
+  <text x="964" y="180" font-size="11" class="faint">Correctness + security review</text>
+
+  <!-- Tabs -->
+  <rect x="288" y="222" width="104" height="32" rx="6" fill="#17181c" stroke="#34373f"/>
+  <text x="340" y="242" text-anchor="middle" font-size="12" class="fg">User stories</text>
+  <text x="420" y="242" font-size="12" class="dim">Architecture</text>
+  <text x="520" y="242" font-size="12" class="dim">Code</text>
+  <text x="580" y="242" font-size="12" class="dim">QA review</text>
+  <text x="660" y="242" font-size="12" class="dim">Preview</text>
+
+  <!-- Results card -->
+  <rect x="288" y="270" width="888" height="466" rx="10" fill="#111214" stroke="#26282e"/>
+
+  <text x="312" y="306" font-size="18" font-weight="600" class="fg">A task manager for small teams</text>
+  <rect x="312" y="320" width="58" height="22" rx="11" fill="#16223a"/>
+  <text x="341" y="335" text-anchor="middle" font-size="11" class="blue">Team lead</text>
+  <rect x="378" y="320" width="92" height="22" rx="11" fill="#16223a"/>
+  <text x="424" y="335" text-anchor="middle" font-size="11" class="blue">Team member</text>
+
+  <text x="312" y="372" font-size="11" font-weight="600" letter-spacing="1.2" class="faint">USER STORIES</text>
+
+  <!-- Story 1 -->
+  <rect x="312" y="386" width="840" height="92" rx="8" fill="#17181c" stroke="#26282e"/>
+  <text x="328" y="410" font-size="11" class="faint mono">US-001</text>
+  <text x="386" y="410" font-size="13" font-weight="600" class="fg">Create and assign tasks</text>
+  <rect x="1060" y="398" width="44" height="20" rx="10" fill="#3a1d1f"/>
+  <text x="1082" y="412" text-anchor="middle" font-size="10" fill="#f7a3a0">high</text>
+  <rect x="1110" y="398" width="28" height="20" rx="10" fill="#17181c" stroke="#26282e"/>
+  <text x="1124" y="412" text-anchor="middle" font-size="10" class="dim">M</text>
+  <text x="328" y="432" font-size="12" font-style="italic" class="dim">As a team lead, I want to assign tasks, so that work is clearly owned.</text>
+  <text x="328" y="456" font-size="11" class="green">✓</text>
+  <text x="344" y="456" font-size="11" class="dim">Given a project, When I assign a task, Then the owner is notified.</text>
+
+  <!-- Story 2 -->
+  <rect x="312" y="486" width="840" height="92" rx="8" fill="#17181c" stroke="#26282e"/>
+  <text x="328" y="510" font-size="11" class="faint mono">US-002</text>
+  <text x="386" y="510" font-size="13" font-weight="600" class="fg">Track progress on a board</text>
+  <rect x="1048" y="498" width="56" height="20" rx="10" fill="#3a2f10"/>
+  <text x="1076" y="512" text-anchor="middle" font-size="10" class="amber">medium</text>
+  <rect x="1110" y="498" width="28" height="20" rx="10" fill="#17181c" stroke="#26282e"/>
+  <text x="1124" y="512" text-anchor="middle" font-size="10" class="dim">S</text>
+  <text x="328" y="532" font-size="12" font-style="italic" class="dim">As a team member, I want a kanban board, so that I can see status at a glance.</text>
+  <text x="328" y="556" font-size="11" class="green">✓</text>
+  <text x="344" y="556" font-size="11" class="dim">Given tasks exist, When I drag a card, Then its column updates.</text>
+
+  <!-- Risks header -->
+  <text x="312" y="610" font-size="11" font-weight="600" letter-spacing="1.2" class="faint">RISKS</text>
+  <rect x="312" y="624" width="840" height="44" rx="8" fill="#17181c" stroke="#26282e"/>
+  <rect x="328" y="636" width="56" height="20" rx="10" fill="#3a2f10"/>
+  <text x="356" y="650" text-anchor="middle" font-size="10" class="amber">medium</text>
+  <text x="400" y="644" font-size="12" class="fg">Scope creep on notifications</text>
+  <text x="400" y="660" font-size="11" class="faint">Mitigation: ship email-only in v1, defer push.</text>
+
+  <!-- Rate bar -->
+  <text x="312" y="702" font-size="11" class="faint">Rate this output</text>
+  <rect x="404" y="690" width="54" height="22" rx="6" fill="none" stroke="#34373f"/>
+  <text x="431" y="705" text-anchor="middle" font-size="11" class="fg">Good</text>
+  <rect x="466" y="690" width="86" height="22" rx="6" fill="none" stroke="#34373f"/>
+  <text x="509" y="705" text-anchor="middle" font-size="11" class="fg">Needs work</text>
+</svg>

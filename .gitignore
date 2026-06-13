@@ -1,0 +1,40 @@
+# ── Python ──────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.md
+# ── Virtual environments ────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── Boca runtime artifacts ──────────────────────────────
+boca.db
+boca/boca.db
+*.db
+previews/
+boca/previews/
+llm_config.json
+boca/llm_config.json
+
+# ── Secrets / environment ───────────────────────────────
+.env
+*.env
+!.env.example
+
+# ── Fine-tuning outputs / datasets ──────────────────────
+models/
+*.jsonl
+boca_dataset.zip
+
+# ── Editor / OS / tooling ───────────────────────────────
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db

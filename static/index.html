@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boca — Ideas to Code</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    :root {
+      --bg: #0a0a0b;
+      --surface: #111214;
+      --surface-2: #17181c;
+      --border: #26282e;
+      --border-strong: #34373f;
+      --fg: #ededed;
+      --dim: #9b9ba4;
+      --faint: #6b6c75;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59,130,246,0.12);
+      --green: #3fb950;
+      --red: #f85149;
+      --radius: 8px;
+    }
+
+    * { font-family: 'Inter', system-ui, sans-serif; }
+    code, pre { font-family: 'JetBrains Mono', monospace; }
+
+    body, .gradient-bg { background: var(--bg); color: var(--fg); }
+
+    .glass { background: var(--surface); border: 1px solid var(--border); }
+    .glass-dark { background: var(--surface-2); border: 1px solid var(--border); }
+
+    .agent-card { background: var(--surface); border: 1px solid var(--border); transition: border-color .2s ease, background .2s ease; }
+    .agent-card.active { border-color: var(--accent); background: var(--accent-soft); }
+    .agent-card.done { border-color: rgba(63,185,80,0.5); }
+
+    .btn-primary { background: #fafafa; color: #0a0a0b; border: 1px solid #fafafa; border-radius: 6px; font-weight: 500; transition: background .15s ease, border-color .15s ease; }
+    .btn-primary:hover { background: #d4d4d4; border-color: #d4d4d4; }
+    .btn-primary:disabled { opacity: .55; cursor: not-allowed; }
+
+    .btn-secondary { background: transparent; color: var(--fg); border: 1px solid var(--border); border-radius: 6px; font-weight: 500; transition: background .15s ease, border-color .15s ease; }
+    .btn-secondary:hover { background: var(--surface-2); border-color: var(--border-strong); }
+
+    .btn-ghost { background: transparent; color: var(--dim); border: 1px solid transparent; border-radius: 6px; transition: color .15s ease, background .15s ease; }
+    .btn-ghost:hover { color: var(--fg); background: var(--surface-2); }
+
+    .btn-danger { background: transparent; color: var(--red); border: 1px solid rgba(248,81,73,.4); border-radius: 6px; font-weight: 500; transition: background .15s ease; }
+    .btn-danger:hover { background: rgba(248,81,73,.1); }
+
+    .inp { width: 100%; background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: .55rem .75rem; color: var(--fg); font-size: .85rem; outline: none; transition: border-color .15s ease; }
+    .inp:focus { border-color: var(--accent); }
+    .inp::placeholder { color: var(--faint); }
+
+    .chip { background: transparent; color: var(--dim); border: 1px solid var(--border); border-radius: 9999px; transition: color .15s ease, border-color .15s ease; }
+    .chip:hover { color: var(--fg); border-color: var(--border-strong); }
+
+    .mono-badge { background: var(--surface-2); border: 1px solid var(--border); color: var(--dim); }
+
+    .tab-btn { color: var(--dim); border: 1px solid transparent; border-radius: 6px; transition: color .15s ease, background .15s ease, border-color .15s ease; }
+    .tab-btn:hover { color: var(--fg); background: var(--surface-2); }
+    .tab-btn.active { color: var(--fg); background: var(--surface-2); border-color: var(--border-strong); }
+
+    .pulse-dot { animation: pulse 1.5s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+
+    .stream-text { white-space: pre-wrap; word-break: break-word; }
+
+    .preview-frame { width: 100%; height: 600px; border: none; border-radius: var(--radius); }
+
+    .mermaid svg { max-width: 100%; }
+
+    #progress-container { height: 2px; background: var(--surface-2); border-radius: 2px; overflow: hidden; }
+    .progress-bar { height: 2px; width: 35%; background: var(--accent); border-radius: 2px; animation: indeterminate 1.1s ease-in-out infinite; }
+    @keyframes indeterminate { 0% { transform: translateX(-110%); } 100% { transform: translateX(340%); } }
+
+    .slide-in { animation: slideIn .35s ease forwards; }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+
+    .project-item { border: 1px solid transparent; }
+    .project-item:hover { background: var(--surface-2); }
+    .project-item.active { background: var(--surface-2); border-color: var(--border); }
+
+    .comparison-pane { min-width: 0; }
+    .metric-different { border-color: rgba(210,153,34,0.5); background: rgba(210,153,34,0.08); }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center">
+    <div class="absolute inset-0 bg-black/70" onclick="closeSettings()"></div>
+    <div class="relative glass rounded-xl p-6 w-full max-w-lg mx-4 z-10">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-base font-semibold">Model configuration</h2>
+        <button onclick="closeSettings()" class="btn-ghost w-7 h-7 flex items-center justify-center text-lg">✕</button>
+      </div>
+
+      <div class="mb-5">
+        <label class="block text-xs font-medium text-[var(--faint)] uppercase tracking-wider mb-2">Backend</label>
+        <div class="flex gap-2">
+          <button id="btn-ollama" onclick="setBackend('ollama')" class="flex-1 py-2.5 text-sm font-medium rounded-md border border-[var(--border)] transition-all">Ollama (local)</button>
+          <button id="btn-huggingface" onclick="setBackend('huggingface')" class="flex-1 py-2.5 text-sm font-medium rounded-md border border-[var(--border)] transition-all">HuggingFace</button>
+        </div>
+      </div>
+
+      <div id="ollama-config" class="space-y-3 mb-5">
+        <div>
+          <label class="block text-xs text-[var(--dim)] mb-1">Ollama URL</label>
+          <input id="ollama_base_url" type="text" class="inp" placeholder="http://localhost:11434" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs text-[var(--dim)]">Default model</label>
+            <button onclick="loadOllamaModels()" class="text-xs text-[var(--accent)] hover:underline">Refresh list</button>
+          </div>
+          <select id="ollama_model" class="inp">
+            <option value="">Loading models...</option>
+          </select>
+          <div id="ollama-status" class="text-xs mt-1 text-[var(--faint)]"></div>
+        </div>
+        <div class="glass-dark rounded-lg p-3 text-xs text-[var(--dim)] space-y-1">
+          <div class="font-medium text-[var(--fg)] mb-2">Recommended SLMs for Ollama</div>
+          <div onclick="selectOllamaModel('llama3.2:3b')" class="cursor-pointer hover:text-[var(--fg)] py-0.5"><span class="font-mono">llama3.2:3b</span> — fast, good instruction following</div>
+          <div onclick="selectOllamaModel('qwen2.5:7b')" class="cursor-pointer hover:text-[var(--fg)] py-0.5"><span class="font-mono">qwen2.5:7b</span> — strong JSON output</div>
+          <div onclick="selectOllamaModel('phi3.5:3.8b')" class="cursor-pointer hover:text-[var(--fg)] py-0.5"><span class="font-mono">phi3.5:3.8b</span> — great code generation</div>
+          <div onclick="selectOllamaModel('mistral:7b')" class="cursor-pointer hover:text-[var(--fg)] py-0.5"><span class="font-mono">mistral:7b</span> — balanced, reliable</div>
+          <div onclick="selectOllamaModel('deepseek-coder:6.7b')" class="cursor-pointer hover:text-[var(--fg)] py-0.5"><span class="font-mono">deepseek-coder:6.7b</span> — best for dev agent</div>
+        </div>
+      </div>
+
+      <div id="hf-config" class="space-y-3 mb-5 hidden">
+        <div>
+          <label class="block text-xs text-[var(--dim)] mb-1">Model ID</label>
+          <input id="hf_model" type="text" class="inp" placeholder="e.g. microsoft/Phi-3.5-mini-instruct" />
+        </div>
+        <div>
+          <label class="block text-xs text-[var(--dim)] mb-1">HF token (optional, for gated models)</label>
+          <input id="hf_token" type="password" class="inp" placeholder="hf_..." />
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="hf_use_local" type="checkbox" class="rounded" />
+          <label for="hf_use_local" class="text-xs text-[var(--dim)]">Run locally (requires transformers + torch installed)</label>
+        </div>
+        <div class="glass-dark rounded-lg p-3 text-xs text-[var(--dim)] space-y-1">
+          <div class="font-medium text-[var(--fg)] mb-2">Recommended free models (Inference API)</div>
+          <div onclick="selectHFModel('microsoft/Phi-3.5-mini-instruct')" class="cursor-pointer hover:text-[var(--fg)] py-0.5"><span class="font-mono">Phi-3.5-mini-instruct</span> — Microsoft, 3.8B, great JSON</div>
+          <div onclick="selectHFModel('Qwen/Qwen2.5-7B-Instruct')" class="cursor-pointer hover:text-[var(--fg)] py-0.5"><span class="font-mono">Qwen2.5-7B-Instruct</span> — Alibaba, strong reasoning</div>
+          <div onclick="selectHFModel('mistralai/Mistral-7B-Instruct-v0.3')" class="cursor-pointer hover:text-[var(--fg)] py-0.5"><span class="font-mono">Mistral-7B-Instruct-v0.3</span> — reliable, fast</div>
+          <div onclick="selectHFModel('HuggingFaceTB/SmolLM2-1.7B-Instruct')" class="cursor-pointer hover:text-[var(--fg)] py-0.5"><span class="font-mono">SmolLM2-1.7B</span> — tiny but capable</div>
+        </div>
+      </div>
+
+      <details class="mb-5">
+        <summary class="text-xs text-[var(--faint)] cursor-pointer hover:text-[var(--dim)]">Per-agent model overrides (optional)</summary>
+        <div class="mt-3 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-[var(--dim)] w-20">BA agent</span>
+            <input id="ba_model" type="text" placeholder="leave blank to use default" class="inp flex-1 text-xs py-1.5" />
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-[var(--dim)] w-20">Architect</span>
+            <input id="architect_model" type="text" placeholder="leave blank to use default" class="inp flex-1 text-xs py-1.5" />
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-[var(--dim)] w-20">Developer</span>
+            <input id="dev_model" type="text" placeholder="leave blank to use default" class="inp flex-1 text-xs py-1.5" />
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-[var(--dim)] w-20">QA</span>
+            <input id="qa_model" type="text" placeholder="leave blank to use default" class="inp flex-1 text-xs py-1.5" />
+          </div>
+        </div>
+      </details>
+
+      <button onclick="saveSettings()" class="btn-primary w-full py-2.5 text-sm">Save configuration</button>
+    </div>
+  </div>
+
+  <header class="border-b border-[var(--border)] px-6 py-3.5 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-7 h-7 rounded-md flex items-center justify-center font-bold text-sm" style="background:#fafafa;color:#0a0a0b">B</div>
+      <span class="font-semibold tracking-tight">Boca</span>
+      <span class="text-[var(--faint)] text-sm">Ideas to Code</span>
+    </div>
+    <div class="flex items-center gap-3">
+      <div id="ollama-indicator" class="flex items-center gap-1.5 text-xs text-[var(--dim)]">
+        <div id="ollama-dot" class="w-2 h-2 rounded-full" style="background:var(--faint)"></div>
+        <span id="ollama-label">Ollama</span>
+      </div>
+      <button onclick="openSettings()" class="btn-secondary flex items-center gap-2 text-sm px-3 py-1.5">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Models
+      </button>
+    </div>
+  </header>
+
+  <div class="flex h-[calc(100vh-61px)]">
+
+    <aside class="w-72 border-r border-[var(--border)] flex flex-col">
+      <div class="p-4 border-b border-[var(--border)]">
+        <button onclick="showNewProject()" class="btn-primary w-full px-4 py-2.5 text-sm flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          New project
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-2" id="projects-list">
+        <div class="text-[var(--faint)] text-xs text-center mt-8">No projects yet</div>
+      </div>
+      <div class="p-3 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--faint)]">
+        <span id="feedback-count">0 ratings</span>
+        <button onclick="exportDataset()" class="btn-ghost px-2 py-1 text-xs" title="Download fine-tuning dataset (JSONL)">Export dataset ↓</button>
+      </div>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto">
+
+      <div id="new-project-panel" class="hidden p-8 max-w-3xl mx-auto slide-in">
+        <h2 class="text-xl font-semibold mb-1">New project</h2>
+        <p class="text-[var(--dim)] text-sm mb-8">Describe your idea in plain English. The agent pipeline turns it into working code.</p>
+
+        <div class="glass rounded-xl p-6 space-y-5">
+          <div>
+            <label class="block text-sm font-medium text-[var(--fg)] mb-2">Project name</label>
+            <input id="project-name" type="text" placeholder="e.g. Todo app, inventory system..." class="inp py-3" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-[var(--fg)] mb-2">Requirement / idea</label>
+            <textarea id="project-requirement" rows="8" placeholder="Describe what you want to build. Be as detailed as possible.
+
+Example: Build a task management app where users can create projects, add tasks with due dates and priorities, assign tasks to team members, and track progress with a kanban board. Include authentication, notifications when tasks are due, and a dashboard showing overall project health." class="inp py-3 resize-none leading-relaxed"></textarea>
+          </div>
+
+          <div>
+            <p class="text-xs text-[var(--faint)] mb-2">Quick examples</p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="setExample('todo')" class="chip text-xs px-3 py-1">Todo app</button>
+              <button onclick="setExample('ecommerce')" class="chip text-xs px-3 py-1">E-commerce</button>
+              <button onclick="setExample('blog')" class="chip text-xs px-3 py-1">Blog platform</button>
+              <button onclick="setExample('inventory')" class="chip text-xs px-3 py-1">Inventory</button>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-xs text-[var(--faint)] mb-2">Context documents (optional)</p>
+            <label class="block border border-dashed border-[var(--border)] rounded-lg px-4 py-4 text-center cursor-pointer hover:border-[var(--border-strong)] transition-colors">
+              <input id="context-file-input" type="file" multiple accept=".pdf,.md,.txt" class="hidden" onchange="onContextFilesSelected(event)" />
+              <span class="text-xs text-[var(--dim)]">Click to attach PDF, MD, or TXT — injected into agent context</span>
+            </label>
+            <div id="context-chips" class="flex flex-wrap gap-2 mt-2"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-[var(--dim)] mb-1">Compare model A</label>
+              <input id="compare-model-a" list="available-models" value="llama3.2:3b" class="inp" />
+            </div>
+            <div>
+              <label class="block text-xs text-[var(--dim)] mb-1">Compare model B</label>
+              <input id="compare-model-b" list="available-models" value="qwen2.5:7b" class="inp" />
+            </div>
+            <datalist id="available-models"></datalist>
+          </div>
+
+          <button onclick="createAndCompare()" id="compare-btn" class="btn-secondary w-full px-6 py-3 font-medium">Compare models</button>
+          <button onclick="createAndRun()" id="create-btn" class="btn-primary w-full px-6 py-3">Generate code</button>
+        </div>
+      </div>
+
+      <div id="project-detail" class="hidden p-6">
+
+        <div id="pipeline-section" class="mb-6">
+          <h3 class="text-xs font-medium text-[var(--faint)] uppercase tracking-wider mb-4">Pipeline</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div id="agent-ba" class="agent-card rounded-xl p-4">
+              <div class="flex items-center gap-3 mb-2">
+                <div class="mono-badge w-8 h-8 rounded-md flex items-center justify-center text-xs font-semibold">BA</div>
+                <div>
+                  <div class="text-sm font-semibold">Business Analyst</div>
+                  <div id="ba-status" class="text-xs text-[var(--faint)]">Waiting</div>
+                </div>
+              </div>
+              <div class="text-xs text-[var(--faint)]">Converts requirements into user stories</div>
+            </div>
+            <div id="agent-arch" class="agent-card rounded-xl p-4">
+              <div class="flex items-center gap-3 mb-2">
+                <div class="mono-badge w-8 h-8 rounded-md flex items-center justify-center text-xs font-semibold">AR</div>
+                <div>
+                  <div class="text-sm font-semibold">Architect</div>
+                  <div id="arch-status" class="text-xs text-[var(--faint)]">Waiting</div>
+                </div>
+              </div>
+              <div class="text-xs text-[var(--faint)]">Designs system architecture & API spec</div>
+            </div>
+            <div id="agent-dev" class="agent-card rounded-xl p-4">
+              <div class="flex items-center gap-3 mb-2">
+                <div class="mono-badge w-8 h-8 rounded-md flex items-center justify-center text-xs font-semibold">DV</div>
+                <div>
+                  <div class="text-sm font-semibold">Developer</div>
+                  <div id="dev-status" class="text-xs text-[var(--faint)]">Waiting</div>
+                </div>
+              </div>
+              <div class="text-xs text-[var(--faint)]">Generates runnable application code</div>
+            </div>
+            <div id="agent-qa" class="agent-card rounded-xl p-4">
+              <div class="flex items-center gap-3 mb-2">
+                <div class="mono-badge w-8 h-8 rounded-md flex items-center justify-center text-xs font-semibold">QA</div>
+                <div>
+                  <div class="text-sm font-semibold">QA Engineer</div>
+                  <div id="qa-status" class="text-xs text-[var(--faint)]">Waiting</div>
+                </div>
+              </div>
+              <div class="text-xs text-[var(--faint)]">Reviews correctness, security, and coverage</div>
+            </div>
+          </div>
+
+          <div id="progress-container" class="mt-4 hidden">
+            <div class="progress-bar"></div>
+          </div>
+        </div>
+
+        <div id="stream-section" class="mb-6 hidden">
+          <div class="glass-dark rounded-xl overflow-hidden">
+            <div class="px-4 py-2 border-b border-[var(--border)] flex items-center gap-2">
+              <div class="w-2 h-2 rounded-full pulse-dot" style="background:var(--accent)"></div>
+              <span id="stream-label" class="text-xs text-[var(--dim)] font-mono">Live output</span>
+            </div>
+            <pre id="stream-output" class="p-4 text-xs text-zinc-300 font-mono overflow-auto max-h-64 stream-text"></pre>
+          </div>
+        </div>
+
+        <div id="comparison-section" class="mb-6 hidden">
+          <div class="mb-4">
+            <h3 class="text-xs font-medium text-[var(--faint)] uppercase tracking-wider">BA model comparison</h3>
+            <p id="comparison-summary" class="text-xs text-[var(--faint)] mt-1"></p>
+          </div>
+          <div id="comparison-loading" class="glass rounded-xl p-10 text-center hidden">
+            <div class="w-2 h-2 rounded-full pulse-dot inline-block mr-2" style="background:var(--accent)"></div>
+            <span id="comparison-loading-label" class="text-sm text-[var(--dim)]">Running models sequentially...</span>
+          </div>
+          <div id="comparison-content" class="grid grid-cols-1 xl:grid-cols-2 gap-4"></div>
+        </div>
+
+        <div id="results-section" class="hidden">
+          <div class="flex gap-1.5 mb-4">
+            <button onclick="showTab('stories')" id="tab-stories" class="tab-btn px-4 py-2 text-sm">User stories</button>
+            <button onclick="showTab('architecture')" id="tab-architecture" class="tab-btn px-4 py-2 text-sm">Architecture</button>
+            <button onclick="showTab('code')" id="tab-code" class="tab-btn px-4 py-2 text-sm">Code</button>
+            <button onclick="showTab('qa')" id="tab-qa" class="tab-btn px-4 py-2 text-sm">QA review</button>
+            <button onclick="showTab('preview')" id="tab-preview" class="tab-btn px-4 py-2 text-sm">Preview</button>
+          </div>
+
+          <div id="tab-content-stories" class="tab-content hidden">
+            <div id="stories-content" class="glass rounded-xl p-6"></div>
+          </div>
+
+          <div id="tab-content-architecture" class="tab-content hidden">
+            <div id="architecture-content" class="glass rounded-xl p-6"></div>
+          </div>
+
+          <div id="tab-content-code" class="tab-content hidden">
+            <div id="code-content" class="glass rounded-xl p-6"></div>
+          </div>
+
+          <div id="tab-content-qa" class="tab-content hidden">
+            <div id="qa-content" class="glass rounded-xl p-6"></div>
+          </div>
+
+          <div id="tab-content-preview" class="tab-content hidden">
+            <div class="glass rounded-xl p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-semibold">Live preview</h3>
+                <div class="flex gap-2">
+                  <button onclick="startPreview()" id="start-preview-btn" class="btn-primary px-4 py-2 text-sm flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Launch app
+                  </button>
+                  <button onclick="stopPreview()" id="stop-preview-btn" class="hidden btn-danger px-4 py-2 text-sm">Stop</button>
+                  <a id="open-preview-link" href="#" target="_blank" class="hidden btn-secondary px-4 py-2 text-sm">Open in tab ↗</a>
+                </div>
+              </div>
+              <div id="preview-loading" class="hidden text-center py-8 text-[var(--dim)] text-sm">Starting app server...</div>
+              <div id="preview-terminal" class="hidden glass-dark rounded-lg overflow-hidden mb-4">
+                <div class="px-3 py-2 border-b border-[var(--border)] text-xs text-[var(--dim)] font-mono">Preview logs</div>
+                <pre id="preview-terminal-output" class="p-4 text-xs text-zinc-300 font-mono overflow-auto max-h-80 whitespace-pre-wrap"></pre>
+              </div>
+              <div id="preview-container" class="hidden">
+                <div class="glass-dark rounded-lg p-2 mb-2 flex items-center gap-2">
+                  <div class="flex gap-1.5">
+                    <div class="w-3 h-3 rounded-full" style="background:var(--border-strong)"></div>
+                    <div class="w-3 h-3 rounded-full" style="background:var(--border-strong)"></div>
+                    <div class="w-3 h-3 rounded-full" style="background:var(--border-strong)"></div>
+                  </div>
+                  <span id="preview-url" class="text-xs text-[var(--faint)] font-mono flex-1 text-center"></span>
+                </div>
+                <iframe id="preview-frame" class="preview-frame bg-white"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="empty-state" class="flex flex-col items-center justify-center h-full text-center p-8">
+        <div class="mono-badge w-14 h-14 rounded-xl flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-[var(--dim)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+        </div>
+        <h2 class="text-xl font-semibold mb-2">Turn ideas into code</h2>
+        <p class="text-[var(--dim)] text-sm max-w-md mb-8">Describe what you want to build. The pipeline — Business Analyst, Architect, Developer, QA — generates a working application.</p>
+        <button onclick="showNewProject()" class="btn-primary px-6 py-3">Start your first project</button>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    mermaid.initialize({ startOnLoad: false, theme: 'dark' });
+    marked.setOptions({ highlight: (code, lang) => hljs.highlightAuto(code).value });
+
+    let currentProjectId = null;
+    let projects = [];
+    let previewLogController = null;
+
+    const EXAMPLES = {
+      todo: {
+        name: 'Task Manager',
+        req: `Build a task management application where users can:
+- Create, edit, and delete tasks with titles, descriptions, and due dates
+- Organize tasks into projects/categories
+- Set priority levels (high, medium, low) and mark tasks as complete
+- Filter and search tasks by status, priority, and project
+- See a dashboard with task statistics and upcoming deadlines
+- Simple authentication (username/password)
+
+The app should have a clean, modern UI that works well on desktop.`
+      },
+      ecommerce: {
+        name: 'Product Catalog',
+        req: `Build an e-commerce product catalog API and storefront:
+- Product listing with categories, search, and filtering by price/category
+- Product detail pages with images, descriptions, and stock levels
+- Shopping cart functionality (add/remove/update quantities)
+- Basic checkout flow (no real payments, just order creation)
+- Admin panel to manage products and view orders
+- REST API for all operations
+
+Focus on a clean product browsing experience with good performance.`
+      },
+      blog: {
+        name: 'Blog Platform',
+        req: `Create a blogging platform where:
+- Authors can write and publish blog posts with markdown support
+- Posts can be tagged and categorized
+- Readers can comment on posts (with moderation)
+- Full-text search across all posts
+- RSS feed generation
+- Author profiles with bio and post history
+- Simple admin dashboard for content management`
+      },
+      inventory: {
+        name: 'Inventory System',
+        req: `Build an inventory management system for a small warehouse:
+- Track products with SKU, name, description, quantity, and location
+- Record stock movements (receive, ship, adjust)
+- Low stock alerts when items fall below threshold
+- Generate inventory reports (current stock, movement history)
+- Barcode scanning support (input field)
+- Multi-location support (warehouse sections/shelves)
+- Simple role-based access (admin, warehouse staff, viewer)`
+      }
+    };
+
+    function setExample(key) {
+      const ex = EXAMPLES[key];
+      document.getElementById('project-name').value = ex.name;
+      document.getElementById('project-requirement').value = ex.req;
+    }
+
+    async function loadProjects() {
+      try {
+        const res = await fetch('/api/projects');
+        projects = await res.json();
+        renderProjectsList();
+      } catch (e) { console.error(e); }
+    }
+
+    function renderProjectsList() {
+      const el = document.getElementById('projects-list');
+      if (!projects.length) {
+        el.innerHTML = '<div class="text-[var(--faint)] text-xs text-center mt-8">No projects yet</div>';
+        return;
+      }
+      el.innerHTML = projects.map(p => `
+        <div class="project-item rounded-lg px-3 py-2.5 cursor-pointer transition-colors mb-1 ${p.id === currentProjectId ? 'active' : ''}"
+             onclick="openProject('${p.id}')">
+          <div class="flex items-center justify-between">
+            <div class="text-sm font-medium text-[var(--fg)] truncate">${escapeHtml(p.name)}</div>
+            <div class="text-xs ml-2 flex-shrink-0 ${statusColor(p.status)}">${statusLabel(p.status)}${p.repair_attempts ? ` · ${p.repair_attempts} repaired` : ''}</div>
+          </div>
+          <div class="text-xs text-[var(--faint)] mt-0.5 truncate">${new Date(p.created_at).toLocaleDateString()}</div>
+        </div>
+      `).join('');
+    }
+
+    function statusColor(s) {
+      const m = { completed: 'text-green-400', failed: 'text-red-400', draft: 'text-[var(--faint)]' };
+      return m[s] || 'text-amber-400';
+    }
+
+    function statusLabel(s) {
+      const m = { draft: 'Draft', running_ba: 'BA...', awaiting_approval: 'Review', running_architect: 'Arch...', awaiting_architecture: 'Review', running_dev: 'Dev...', running_qa: 'QA...', completed: 'Done', failed: 'Failed' };
+      return m[s] || s;
+    }
+
+    function showNewProject() {
+      currentProjectId = null;
+      hide('empty-state');
+      hide('project-detail');
+      show('new-project-panel');
+      stagedContextFiles = [];
+      renderContextChips();
+      document.getElementById('project-name').focus();
+    }
+
+    async function createAndRun() {
+      const name = document.getElementById('project-name').value.trim();
+      const req = document.getElementById('project-requirement').value.trim();
+      if (!name || !req) { alert('Please fill in the project name and requirement.'); return; }
+
+      const btn = document.getElementById('create-btn');
+      btn.disabled = true;
+      btn.textContent = 'Creating project...';
+
+      try {
+        const res = await fetch('/api/projects', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, requirement: req })
+        });
+        const project = await res.json();
+        projects.unshift(project);
+        renderProjectsList();
+        await uploadStagedContext(project.id);
+        stagedContextFiles = [];
+        openProject(project.id, true);
+      } catch (e) {
+        alert('Error creating project: ' + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Generate code';
+      }
+    }
+
+    async function openProject(id, autoRun = false) {
+      currentProjectId = id;
+      hide('empty-state');
+      hide('new-project-panel');
+      show('project-detail');
+
+      resetAgentCards();
+      hide('stream-section');
+      hide('results-section');
+      hide('progress-container');
+      hide('comparison-section');
+      show('pipeline-section');
+
+      renderProjectsList();
+
+      const project = projects.find(p => p.id === id);
+      if (!project) return;
+
+      if (project.status === 'completed' && project.user_stories) {
+        showResults(project);
+        return;
+      }
+
+      if (autoRun || project.status === 'draft') {
+        runPipeline(id);
+      }
+    }
+
+    async function runPipeline(projectId) {
+      show('stream-section');
+      show('progress-container');
+
+      const streamOutput = document.getElementById('stream-output');
+      streamOutput.textContent = '';
+
+      const eventSource = new EventSource(`/api/projects/${projectId}/run-pipeline`);
+      let baText = '', archText = '', devText = '';
+      let currentStage = '';
+
+      eventSource.addEventListener('stage', e => {
+        const data = JSON.parse(e.data);
+        const stage = data.stage;
+
+        if (stage === 'ba') { activateAgent('ba'); currentStage = 'ba'; setStreamLabel('Business Analyst'); }
+        else if (stage === 'ba_done') { doneAgent('ba'); streamOutput.textContent = ''; }
+        else if (stage === 'architect') { activateAgent('arch'); currentStage = 'arch'; setStreamLabel('Architect'); }
+        else if (stage === 'architect_done') { doneAgent('arch'); streamOutput.textContent = ''; }
+        else if (stage === 'dev') { activateAgent('dev'); currentStage = 'dev'; setStreamLabel('Developer'); }
+        else if (stage === 'dev_done') { doneAgent('dev'); streamOutput.textContent = ''; }
+        else if (stage === 'qa') { activateAgent('qa'); currentStage = 'qa'; setStreamLabel('QA Engineer'); }
+        else if (stage === 'qa_done') { doneAgent('qa'); }
+      });
+
+      eventSource.addEventListener('ba_chunk', e => {
+        const { text } = JSON.parse(e.data);
+        baText += text;
+        streamOutput.textContent = baText.slice(-2000);
+        streamOutput.scrollTop = streamOutput.scrollHeight;
+      });
+
+      eventSource.addEventListener('architect_chunk', e => {
+        const { text } = JSON.parse(e.data);
+        archText += text;
+        streamOutput.textContent = archText.slice(-2000);
+        streamOutput.scrollTop = streamOutput.scrollHeight;
+      });
+
+      eventSource.addEventListener('dev_chunk', e => {
+        const { text } = JSON.parse(e.data);
+        devText += text;
+        streamOutput.textContent = devText.slice(-2000);
+        streamOutput.scrollTop = streamOutput.scrollHeight;
+      });
+
+      eventSource.addEventListener('qa_chunk', e => {
+        const { text } = JSON.parse(e.data);
+        streamOutput.textContent = (streamOutput.textContent + text).slice(-2000);
+        streamOutput.scrollTop = streamOutput.scrollHeight;
+      });
+
+      eventSource.addEventListener('complete', async e => {
+        eventSource.close();
+        hide('progress-container');
+
+        const res = await fetch(`/api/projects/${projectId}`);
+        const project = await res.json();
+        const idx = projects.findIndex(p => p.id === projectId);
+        if (idx !== -1) projects[idx] = project;
+        renderProjectsList();
+
+        showResults(project);
+      });
+
+      eventSource.addEventListener('pipeline_error', async e => {
+        eventSource.close();
+        const error = JSON.parse(e.data);
+        hide('progress-container');
+        setStreamLabel('JSON repair failed');
+        streamOutput.textContent = `${error.message}\nRepair attempts: ${error.total_repair_attempts}`;
+
+        const res = await fetch(`/api/projects/${projectId}`);
+        const project = await res.json();
+        const idx = projects.findIndex(p => p.id === projectId);
+        if (idx !== -1) projects[idx] = project;
+        renderProjectsList();
+      });
+
+      eventSource.onerror = () => {
+        eventSource.close();
+        setStreamLabel('Error occurred');
+      };
+    }
+
+    function showResults(project) {
+      hide('stream-section');
+      show('results-section');
+
+      try {
+        const stories = JSON.parse(project.user_stories);
+        renderStories(stories);
+      } catch (e) {
+        document.getElementById('stories-content').innerHTML = `<pre class="text-xs text-[var(--dim)]">${escapeHtml(project.user_stories || '')}</pre>`;
+      }
+
+      try {
+        const arch = JSON.parse(project.architecture);
+        renderArchitecture(arch);
+      } catch (e) {
+        document.getElementById('architecture-content').innerHTML = `<pre class="text-xs text-[var(--dim)]">${escapeHtml(project.architecture || '')}</pre>`;
+      }
+
+      try {
+        const code = JSON.parse(project.generated_code);
+        renderCode(code);
+      } catch (e) {
+        document.getElementById('code-content').innerHTML = `<pre class="text-xs text-[var(--dim)]">${escapeHtml(project.generated_code || '')}</pre>`;
+      }
+
+      renderQA(project);
+      showTab('stories');
+    }
+
+    function renderStories(data) {
+      const el = document.getElementById('stories-content');
+      el.innerHTML = `
+        ${feedbackBar('ba')}
+        <div class="mb-6">
+          <h2 class="text-lg font-semibold mb-1">${escapeHtml(data.project_summary || 'Project summary')}</h2>
+          ${data.personas ? `<div class="flex flex-wrap gap-2 mt-2">${data.personas.map(p => `<span class="text-xs rounded-full px-3 py-1" style="background:var(--accent-soft);color:#93b4f5">${escapeHtml(p)}</span>`).join('')}</div>` : ''}
+        </div>
+
+        <div class="mb-8">
+          <h3 class="text-xs font-semibold text-[var(--faint)] uppercase tracking-wider mb-4">User stories</h3>
+          <div class="space-y-4">
+            ${(data.user_stories || []).map(s => `
+              <div class="glass-dark rounded-xl p-4">
+                <div class="flex items-start justify-between mb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs text-[var(--faint)] font-mono">${s.id}</span>
+                    <span class="font-semibold">${escapeHtml(s.title)}</span>
+                  </div>
+                  <div class="flex gap-2">
+                    <span class="text-xs px-2 py-0.5 rounded-full ${priorityColor(s.priority)}">${s.priority}</span>
+                    <span class="text-xs px-2 py-0.5 rounded-full text-[var(--dim)]" style="background:var(--surface-2)">${s.effort}</span>
+                  </div>
+                </div>
+                <p class="text-sm text-[var(--dim)] italic mb-3">${escapeHtml(s.story)}</p>
+                <div>
+                  <div class="text-xs text-[var(--faint)] mb-2">Acceptance criteria</div>
+                  <ul class="space-y-1">
+                    ${(s.acceptance_criteria || []).map(c => `<li class="text-xs text-[var(--dim)] flex gap-2"><span class="text-green-400 flex-shrink-0">✓</span>${escapeHtml(c)}</li>`).join('')}
+                  </ul>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        ${data.risks && data.risks.length ? `
+          <div class="mb-6">
+            <h3 class="text-xs font-semibold text-[var(--faint)] uppercase tracking-wider mb-4">Risks</h3>
+            <div class="space-y-2">
+              ${data.risks.map(r => `
+                <div class="flex gap-3 glass-dark rounded-lg p-3">
+                  <span class="text-xs px-2 py-0.5 rounded-full flex-shrink-0 h-fit ${riskColor(r.severity)}">${r.severity}</span>
+                  <div>
+                    <div class="text-sm">${escapeHtml(r.risk)}</div>
+                    <div class="text-xs text-[var(--faint)] mt-1">Mitigation: ${escapeHtml(r.mitigation)}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function renderArchitecture(data) {
+      const el = document.getElementById('architecture-content');
+      let mermaidHtml = '';
+      if (data.architecture_diagram) {
+        mermaidHtml = `
+          <div class="mb-6">
+            <h3 class="text-xs font-semibold text-[var(--faint)] uppercase tracking-wider mb-4">Architecture diagram</h3>
+            <div class="glass-dark rounded-xl p-4 overflow-auto">
+              <div class="mermaid">${escapeHtml(data.architecture_diagram)}</div>
+            </div>
+          </div>`;
+      }
+
+      el.innerHTML = `
+        ${feedbackBar('architect')}
+        <div class="mb-6">
+          <h2 class="text-lg font-semibold mb-1">${escapeHtml(data.recommended_stack?.name || 'Architecture')}</h2>
+          <p class="text-[var(--dim)] text-sm">${escapeHtml(data.recommended_stack?.description || '')}</p>
+          <div class="mt-2 p-3 rounded-lg" style="background:var(--accent-soft);border:1px solid rgba(59,130,246,0.2)">
+            <div class="text-xs" style="color:#93b4f5">${escapeHtml(data.recommended_stack?.why || '')}</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-6">
+          <div class="glass-dark rounded-xl p-4">
+            <h3 class="text-xs font-semibold text-[var(--faint)] uppercase tracking-wider mb-3">Tech stack</h3>
+            ${renderTechStack(data.tech_stack)}
+          </div>
+          <div class="glass-dark rounded-xl p-4">
+            <h3 class="text-xs font-semibold text-[var(--faint)] uppercase tracking-wider mb-3">Timeline & cost</h3>
+            <div class="text-2xl font-bold mb-1" style="color:#93b4f5">${data.estimated_timeline?.total_weeks || '?'} weeks</div>
+            <div class="text-sm text-[var(--dim)]">${data.infrastructure_cost?.monthly_estimate || ''}/month</div>
+          </div>
+        </div>
+
+        ${mermaidHtml}
+
+        <div class="mb-6">
+          <h3 class="text-xs font-semibold text-[var(--faint)] uppercase tracking-wider mb-4">API endpoints</h3>
+          <div class="space-y-2">
+            ${(data.api_endpoints || []).map(ep => `
+              <div class="flex items-center gap-3 glass-dark rounded-lg px-4 py-2">
+                <span class="text-xs font-mono font-bold w-14 flex-shrink-0 ${methodColor(ep.method)}">${ep.method}</span>
+                <span class="text-xs font-mono text-[var(--dim)] flex-shrink-0">${escapeHtml(ep.path)}</span>
+                <span class="text-xs text-[var(--faint)] truncate">${escapeHtml(ep.description)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-semibold text-[var(--faint)] uppercase tracking-wider mb-4">Data models</h3>
+          <div class="grid gap-4">
+            ${(data.data_models || []).map(m => `
+              <div class="glass-dark rounded-xl p-4">
+                <div class="font-mono font-semibold mb-2" style="color:#93b4f5">${escapeHtml(m.name)}</div>
+                <div class="space-y-1">
+                  ${(m.fields || []).map(f => `
+                    <div class="flex gap-3 text-xs">
+                      <span class="text-green-400 w-32 flex-shrink-0">${escapeHtml(f.name)}</span>
+                      <span class="text-amber-400 w-20 flex-shrink-0">${escapeHtml(f.type)}</span>
+                      <span class="text-[var(--faint)]">${escapeHtml(f.description)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      if (data.architecture_diagram) {
+        setTimeout(() => mermaid.run(), 100);
+      }
+    }
+
+    function renderCode(data) {
+      const el = document.getElementById('code-content');
+      el.innerHTML = `
+        ${feedbackBar('dev')}
+        <div class="mb-4 p-3 rounded-lg glass-dark">
+          <div class="text-xs text-green-400 font-mono">${escapeHtml(data.run_command || '')}</div>
+          <div class="text-xs text-[var(--dim)] mt-1">${escapeHtml(data.description || '')}</div>
+        </div>
+        <div class="space-y-4">
+          ${(data.files || []).map(f => `
+            <div class="glass-dark rounded-xl overflow-hidden">
+              <div class="flex items-center justify-between px-4 py-2 border-b border-[var(--border)]">
+                <span class="text-xs font-mono" style="color:#93b4f5">${escapeHtml(f.path)}</span>
+                <button onclick="copyCode(this)" data-code="${escapeHtml(f.content)}" class="text-xs text-[var(--faint)] hover:text-[var(--fg)] transition-colors">Copy</button>
+              </div>
+              <pre class="p-4 text-xs overflow-auto max-h-96"><code class="${guessLang(f.path)}">${escapeHtml(f.content)}</code></pre>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      el.querySelectorAll('pre code').forEach(b => hljs.highlightElement(b));
+    }
+
+    async function startPreview() {
+      if (!currentProjectId) return;
+      show('preview-loading');
+      hide('preview-container');
+      hide('preview-terminal');
+      document.getElementById('preview-terminal-output').textContent = '';
+      document.getElementById('start-preview-btn').classList.add('hidden');
+
+      try {
+        const res = await fetch(`/api/projects/${currentProjectId}/preview`, { method: 'POST' });
+        const data = await res.json();
+        if (!res.ok) {
+          throw data.detail || { message: `Preview request failed with status ${res.status}.` };
+        }
+        const url = data.url;
+
+        document.getElementById('preview-url').textContent = url;
+        document.getElementById('preview-frame').src = url;
+        document.getElementById('open-preview-link').href = url;
+        document.getElementById('open-preview-link').classList.remove('hidden');
+        document.getElementById('stop-preview-btn').classList.remove('hidden');
+
+        hide('preview-loading');
+        show('preview-container');
+        streamPreviewLogs(currentProjectId);
+      } catch (e) {
+        hide('preview-loading');
+        document.getElementById('start-preview-btn').classList.remove('hidden');
+        showPreviewError(e);
+      }
+    }
+
+    function showPreviewError(error) {
+      const terminal = document.getElementById('preview-terminal-output');
+      const message = error.message || 'Failed to start preview.';
+      const returnCode = error.returncode === null || error.returncode === undefined
+        ? ''
+        : `\nExit code: ${error.returncode}`;
+      terminal.textContent = `${message}${returnCode}\n\n${error.logs || 'No process output was captured.'}`;
+      terminal.classList.remove('text-zinc-300');
+      terminal.classList.add('text-red-300');
+      show('preview-terminal');
+      terminal.scrollTop = terminal.scrollHeight;
+    }
+
+    async function streamPreviewLogs(projectId) {
+      previewLogController?.abort();
+      previewLogController = new AbortController();
+      const terminal = document.getElementById('preview-terminal-output');
+      terminal.textContent = '';
+      terminal.classList.remove('text-red-300');
+      terminal.classList.add('text-zinc-300');
+      show('preview-terminal');
+
+      try {
+        const res = await fetch(`/api/projects/${projectId}/preview/logs`, {
+          signal: previewLogController.signal
+        });
+        if (!res.ok || !res.body) return;
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          terminal.textContent += decoder.decode(value, { stream: true });
+          terminal.scrollTop = terminal.scrollHeight;
+        }
+      } catch (e) {
+        if (e.name !== 'AbortError') {
+          terminal.textContent += `\nLog stream disconnected: ${e.message}`;
+        }
+      }
+    }
+
+    async function stopPreview() {
+      if (!currentProjectId) return;
+      previewLogController?.abort();
+      await fetch(`/api/projects/${currentProjectId}/preview`, { method: 'DELETE' });
+      hide('preview-container');
+      document.getElementById('stop-preview-btn').classList.add('hidden');
+      document.getElementById('open-preview-link').classList.add('hidden');
+      document.getElementById('start-preview-btn').classList.remove('hidden');
+    }
+
+    function showTab(name) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+      document.getElementById('tab-' + name)?.classList.add('active');
+      document.getElementById('tab-content-' + name)?.classList.remove('hidden');
+    }
+
+    function resetAgentCards() {
+      ['ba', 'arch', 'dev', 'qa'].forEach(id => {
+        const card = document.getElementById('agent-' + id);
+        card?.classList.remove('active', 'done');
+      });
+      document.getElementById('ba-status').textContent = 'Waiting';
+      document.getElementById('arch-status').textContent = 'Waiting';
+      document.getElementById('dev-status').textContent = 'Waiting';
+      document.getElementById('qa-status').textContent = 'Waiting';
+    }
+
+    function activateAgent(id) {
+      document.getElementById('agent-' + id)?.classList.add('active');
+      const statusId = id === 'arch' ? 'arch-status' : id + '-status';
+      const status = document.getElementById(statusId);
+      if (status) status.textContent = 'Running...';
+    }
+
+    function doneAgent(id) {
+      const card = document.getElementById('agent-' + id);
+      card?.classList.remove('active');
+      card?.classList.add('done');
+      const statusId = id === 'arch' ? 'arch-status' : id + '-status';
+      const status = document.getElementById(statusId);
+      if (status) status.textContent = 'Complete';
+    }
+
+    function setStreamLabel(text) {
+      document.getElementById('stream-label').textContent = text;
+    }
+
+    function show(id) { document.getElementById(id)?.classList.remove('hidden'); }
+    function hide(id) { document.getElementById(id)?.classList.add('hidden'); }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function priorityColor(p) {
+      return { high: 'bg-red-500/15 text-red-300', medium: 'bg-amber-500/15 text-amber-300', low: 'bg-green-500/15 text-green-300' }[p] || 'text-[var(--dim)]';
+    }
+
+    function riskColor(s) {
+      return { high: 'bg-red-500/15 text-red-300', medium: 'bg-amber-500/15 text-amber-300', low: 'bg-green-500/15 text-green-300' }[s] || 'text-[var(--dim)]';
+    }
+
+    function methodColor(m) {
+      return { GET: 'text-green-400', POST: 'text-blue-400', PUT: 'text-amber-400', DELETE: 'text-red-400', PATCH: 'text-purple-400' }[m] || 'text-[var(--dim)]';
+    }
+
+    function renderTechStack(stack) {
+      if (!stack) return '';
+      const items = [];
+      if (stack.backend) items.push(['Backend', stack.backend]);
+      if (stack.frontend) items.push(['Frontend', stack.frontend]);
+      if (stack.database) items.push(['Database', stack.database]);
+      (stack.additional || []).forEach(a => {
+        const [k, v] = a.split(':');
+        items.push([k?.trim() || 'Other', v?.trim() || a]);
+      });
+      return items.map(([k, v]) => `<div class="flex gap-2 text-xs mb-1"><span class="text-[var(--faint)] w-20 flex-shrink-0">${escapeHtml(k)}</span><span class="text-[var(--fg)]">${escapeHtml(v)}</span></div>`).join('');
+    }
+
+    function guessLang(path) {
+      if (path.endsWith('.py')) return 'language-python';
+      if (path.endsWith('.js')) return 'language-javascript';
+      if (path.endsWith('.html')) return 'language-html';
+      if (path.endsWith('.css')) return 'language-css';
+      if (path.endsWith('.json')) return 'language-json';
+      if (path.endsWith('.txt') || path.endsWith('.md')) return 'language-text';
+      return '';
+    }
+
+    function copyCode(btn) {
+      const code = btn.getAttribute('data-code');
+      navigator.clipboard.writeText(code).then(() => {
+        btn.textContent = 'Copied';
+        setTimeout(() => btn.textContent = 'Copy', 2000);
+      });
+    }
+
+    async function createAndCompare() {
+      const name = document.getElementById('project-name').value.trim();
+      const req = document.getElementById('project-requirement').value.trim();
+      if (!name || !req) { alert('Please fill in the project name and requirement.'); return; }
+
+      const modelA = document.getElementById('compare-model-a').value.trim();
+      const modelB = document.getElementById('compare-model-b').value.trim();
+      if (!modelA || !modelB || modelA === modelB) { alert('Pick two distinct models to compare.'); return; }
+
+      const btn = document.getElementById('compare-btn');
+      btn.disabled = true;
+      btn.textContent = 'Creating project...';
+
+      try {
+        const res = await fetch('/api/projects', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, requirement: req })
+        });
+        const project = await res.json();
+        projects.unshift(project);
+        currentProjectId = project.id;
+
+        hide('empty-state');
+        hide('new-project-panel');
+        show('project-detail');
+        hide('pipeline-section');
+        hide('stream-section');
+        hide('results-section');
+        hide('progress-container');
+        show('comparison-section');
+        show('comparison-loading');
+        document.getElementById('comparison-content').innerHTML = '';
+        document.getElementById('comparison-loading-label').textContent = `Running the BA agent with ${modelA} and ${modelB}...`;
+        document.getElementById('comparison-summary').textContent = '';
+        renderProjectsList();
+
+        await uploadStagedContext(project.id);
+        stagedContextFiles = [];
+
+        const cmp = await fetch(`/api/projects/${project.id}/compare`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ models: [modelA, modelB] })
+        });
+        const data = await cmp.json();
+        if (!cmp.ok) throw data.detail || { message: 'Comparison failed.' };
+
+        hide('comparison-loading');
+        renderComparison(data.comparisons);
+      } catch (e) {
+        hide('comparison-loading');
+        document.getElementById('comparison-content').innerHTML =
+          `<div class="glass rounded-xl p-4 text-sm text-red-300">${escapeHtml(e.message || 'Comparison failed.')}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Compare models';
+      }
+    }
+
+    function renderComparison(comparisons) {
+      const el = document.getElementById('comparison-content');
+      document.getElementById('comparison-summary').textContent =
+        'Same requirement, same BA prompt — different models. Differing metrics are highlighted.';
+      const [a, b] = comparisons;
+      const differs = (key) => a && b && (a.metrics?.[key] ?? null) !== (b.metrics?.[key] ?? null);
+      el.innerHTML = comparisons.map(c => comparisonPane(c, differs)).join('');
+    }
+
+    function comparisonPane(c, differs) {
+      let parsed = {};
+      try { parsed = JSON.parse(c.output); } catch (e) {}
+      const m = c.metrics || {};
+      const cell = (label, key, val, suffix = '') => `
+        <div class="rounded-lg p-3 glass-dark ${differs(key) ? 'metric-different' : ''}">
+          <div class="text-lg font-bold">${val ?? '–'}${suffix}</div>
+          <div class="text-xs text-[var(--faint)]">${label}</div>
+        </div>`;
+      const stories = parsed.user_stories || [];
+      return `
+        <div class="comparison-pane glass rounded-xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div class="font-mono text-sm">${escapeHtml(c.model)}</div>
+            <span class="text-xs px-2 py-0.5 rounded-full" style="background:var(--accent-soft);color:#93b4f5">score ${c.score}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mb-4">
+            ${cell('User stories', 'story_count', m.story_count)}
+            ${cell('Risks', 'risk_count', m.risk_count)}
+            ${cell('Acceptance criteria', 'criteria_count', m.criteria_count)}
+            ${cell('Given/When/Then', 'criteria_quality', m.criteria_quality, '%')}
+          </div>
+          ${parsed.project_summary ? `<p class="text-sm text-[var(--dim)] mb-3">${escapeHtml(parsed.project_summary)}</p>` : ''}
+          <div class="space-y-1 mb-4">
+            ${stories.map(s => `<div class="text-xs text-[var(--dim)] flex gap-2"><span class="text-[var(--faint)] font-mono flex-shrink-0">${escapeHtml(s.id || '')}</span>${escapeHtml(s.title || '')}</div>`).join('')}
+          </div>
+          <button onclick="generateWithModel('${escapeHtml(c.model)}')" class="btn-secondary w-full py-2 text-sm">Generate with this model →</button>
+        </div>`;
+    }
+
+    async function generateWithModel(model) {
+      await fetch('/api/settings', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ba_model: model, architect_model: model, dev_model: model, qa_model: model })
+      });
+      hide('comparison-section');
+      show('pipeline-section');
+      resetAgentCards();
+      checkOllamaStatus();
+      runPipeline(currentProjectId);
+    }
+
+    function qaSection(title, inner) {
+      return inner
+        ? `<div class="mb-6"><h3 class="text-xs font-semibold text-[var(--faint)] uppercase tracking-wider mb-3">${title}</h3><div class="space-y-2">${inner}</div></div>`
+        : '';
+    }
+
+    function qaList(title, items) {
+      if (!items || !items.length) return '';
+      return qaSection(title, items.map(x => `<div class="text-xs text-[var(--dim)] flex gap-2"><span class="text-[var(--faint)] flex-shrink-0">•</span>${escapeHtml(x)}</div>`).join(''));
+    }
+
+    function renderQA(project) {
+      const el = document.getElementById('qa-content');
+      let data = null;
+      try { data = JSON.parse(project.qa_review); } catch (e) {}
+
+      if (!data) {
+        el.innerHTML = `
+          <div class="text-center py-8">
+            <p class="text-sm text-[var(--dim)] mb-4">No QA review yet for this project.</p>
+            <button onclick="runQa()" class="btn-primary px-4 py-2 text-sm">Run QA review</button>
+          </div>`;
+        return;
+      }
+
+      const sevColor = s => ({ error: 'bg-red-500/15 text-red-300', warning: 'bg-amber-500/15 text-amber-300', suggestion: 'bg-blue-500/15 text-blue-300' }[s] || 'text-[var(--dim)]');
+
+      el.innerHTML = `
+        ${feedbackBar('qa')}
+        <div class="flex items-start justify-between mb-6">
+          <div>
+            <div class="flex items-center gap-3">
+              <span class="text-3xl font-bold" style="color:#93b4f5">${data.overall_score ?? '–'}<span class="text-base text-[var(--faint)]">/10</span></span>
+              <span class="text-xs px-2 py-0.5 rounded-full ${data.syntax_valid ? 'bg-green-500/15 text-green-300' : 'bg-red-500/15 text-red-300'}">${data.syntax_valid ? 'syntax valid' : 'syntax error'}</span>
+            </div>
+            <p class="text-xs text-[var(--faint)] mt-2 max-w-xl">${escapeHtml(data.score_rationale || '')}</p>
+          </div>
+          <button onclick="runQa()" class="btn-secondary px-3 py-1.5 text-sm flex-shrink-0">Re-run QA</button>
+        </div>
+        ${qaSection('Issues', (data.issues || []).map(i => `
+          <div class="flex gap-3 glass-dark rounded-lg p-3">
+            <span class="text-xs px-2 py-0.5 rounded-full flex-shrink-0 h-fit ${sevColor(i.severity)}">${escapeHtml(i.severity || '')}</span>
+            <div>
+              <div class="text-sm">${escapeHtml(i.description || '')}</div>
+              ${i.line_hint ? `<div class="text-xs text-[var(--faint)] mt-1 font-mono">${escapeHtml(i.line_hint)}</div>` : ''}
+            </div>
+          </div>`).join(''))}
+        ${qaList('Missing features', data.missing_features)}
+        ${qaList('Security flags', data.security_flags)}
+        ${qaSection('Test cases', (data.test_cases || []).map(t => `
+          <div class="flex items-center gap-3 glass-dark rounded-lg px-4 py-2">
+            <span class="text-xs font-mono font-bold w-14 flex-shrink-0 ${methodColor(t.method)}">${escapeHtml(t.method || '')}</span>
+            <span class="text-xs font-mono text-[var(--dim)] flex-shrink-0">${escapeHtml(t.endpoint || '')}</span>
+            <span class="text-xs text-[var(--faint)] truncate">${escapeHtml(t.name || '')}</span>
+            <span class="text-xs ml-auto text-[var(--faint)] flex-shrink-0">→ ${t.expected_status ?? ''}</span>
+          </div>`).join(''))}
+      `;
+    }
+
+    async function runQa() {
+      if (!currentProjectId) return;
+      const el = document.getElementById('qa-content');
+      el.innerHTML = `<div class="text-center py-8 text-sm text-[var(--dim)]">Running QA review...</div>`;
+      try {
+        const res = await fetch(`/api/projects/${currentProjectId}/run-qa`, { method: 'POST' });
+        const data = await res.json();
+        if (!res.ok) throw data.detail || { message: 'QA review failed.' };
+
+        const proj = await (await fetch(`/api/projects/${currentProjectId}`)).json();
+        const idx = projects.findIndex(p => p.id === currentProjectId);
+        if (idx !== -1) projects[idx] = proj;
+        renderQA(proj);
+      } catch (e) {
+        el.innerHTML = `<div class="glass rounded-xl p-4 text-sm text-red-300">${escapeHtml(e.message || 'QA review failed.')}</div>`;
+      }
+    }
+
+    let stagedContextFiles = [];
+
+    function onContextFilesSelected(e) {
+      for (const f of e.target.files) stagedContextFiles.push(f);
+      e.target.value = '';
+      renderContextChips();
+    }
+
+    function renderContextChips() {
+      const el = document.getElementById('context-chips');
+      if (!el) return;
+      el.innerHTML = stagedContextFiles.map((f, i) =>
+        `<span class="chip text-xs px-3 py-1 flex items-center gap-2">${escapeHtml(f.name)}<button onclick="removeContextFile(${i})" class="text-[var(--faint)] hover:text-[var(--fg)]">✕</button></span>`
+      ).join('');
+    }
+
+    function removeContextFile(i) {
+      stagedContextFiles.splice(i, 1);
+      renderContextChips();
+    }
+
+    async function uploadStagedContext(projectId) {
+      for (const f of stagedContextFiles) {
+        const fd = new FormData();
+        fd.append('file', f);
+        await fetch(`/api/projects/${projectId}/context`, { method: 'POST', body: fd });
+      }
+    }
+
+    function feedbackBar(agent) {
+      return `
+        <div class="flex items-center gap-2 mb-4 pb-3 border-b border-[var(--border)]" id="fb-${agent}">
+          <span class="text-xs text-[var(--faint)]">Rate this output</span>
+          <button onclick="rate('${agent}','good')" class="btn-secondary text-xs px-2.5 py-1">Good</button>
+          <button onclick="rate('${agent}','bad')" class="btn-secondary text-xs px-2.5 py-1">Needs work</button>
+          <span class="fb-saved text-xs text-green-400 hidden">Saved ✓</span>
+        </div>`;
+    }
+
+    function currentOutput(agent) {
+      const p = projects.find(x => x.id === currentProjectId) || {};
+      return ({ ba: p.user_stories, architect: p.architecture, dev: p.generated_code, qa: p.qa_review })[agent] || '';
+    }
+
+    async function rate(agent, rating) {
+      if (rating === 'bad') { showCorrection(agent); return; }
+      await postFeedback(agent, 'good', null);
+      markSaved(agent);
+    }
+
+    async function postFeedback(agent, rating, corrected) {
+      await fetch('/api/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ project_id: currentProjectId, agent, rating, corrected_output: corrected })
+      });
+      updateFeedbackCount();
+    }
+
+    function markSaved(agent) {
+      const saved = document.querySelector(`#fb-${agent} .fb-saved`);
+      if (saved) saved.classList.remove('hidden');
+    }
+
+    function showCorrection(agent) {
+      const bar = document.getElementById('fb-' + agent);
+      if (!bar || bar.parentElement.querySelector('.fb-correction')) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'fb-correction mb-4';
+      wrap.innerHTML = `
+        <p class="text-xs text-[var(--faint)] mb-2">Edit the output into the correct version, then save it for fine-tuning:</p>
+        <textarea class="inp text-xs font-mono" rows="8">${escapeHtml(currentOutput(agent))}</textarea>
+        <div class="flex gap-2 mt-2">
+          <button class="btn-primary text-xs px-3 py-1.5">Save correction</button>
+          <button class="btn-ghost text-xs px-3 py-1.5">Cancel</button>
+        </div>`;
+      bar.parentElement.insertBefore(wrap, bar.nextSibling);
+      const [saveBtn, cancelBtn] = wrap.querySelectorAll('button');
+      saveBtn.onclick = async () => {
+        await postFeedback(agent, 'bad', wrap.querySelector('textarea').value);
+        wrap.remove();
+        markSaved(agent);
+      };
+      cancelBtn.onclick = () => wrap.remove();
+    }
+
+    async function updateFeedbackCount() {
+      try {
+        const d = await (await fetch('/api/feedback/count')).json();
+        const el = document.getElementById('feedback-count');
+        if (el) el.textContent = `${d.total} rating${d.total === 1 ? '' : 's'}`;
+      } catch (e) {}
+    }
+
+    function exportDataset() {
+      window.open('/api/admin/export-dataset', '_blank');
+    }
+
+    let currentBackend = 'ollama';
+
+    async function openSettings() {
+      const res = await fetch('/api/settings');
+      const cfg = await res.json();
+      currentBackend = cfg.backend || 'ollama';
+
+      document.getElementById('ollama_base_url').value = cfg.ollama_base_url || '';
+      document.getElementById('hf_model').value = cfg.hf_model || '';
+      document.getElementById('hf_token').value = '';
+      document.getElementById('hf_use_local').checked = !!cfg.hf_use_local;
+      document.getElementById('ba_model').value = cfg.ba_model || '';
+      document.getElementById('architect_model').value = cfg.architect_model || '';
+      document.getElementById('dev_model').value = cfg.dev_model || '';
+      document.getElementById('qa_model').value = cfg.qa_model || '';
+
+      setBackend(currentBackend);
+      await loadOllamaModels(cfg.ollama_model);
+      show('settings-modal');
+    }
+
+    function closeSettings() { hide('settings-modal'); }
+
+    function setBackend(b) {
+      currentBackend = b;
+      const active = 'btn-primary';
+      const inactive = 'btn-secondary';
+      document.getElementById('btn-ollama').className = `flex-1 py-2.5 text-sm font-medium ${b === 'ollama' ? active : inactive}`;
+      document.getElementById('btn-huggingface').className = `flex-1 py-2.5 text-sm font-medium ${b === 'huggingface' ? active : inactive}`;
+      b === 'ollama' ? show('ollama-config') : hide('ollama-config');
+      b === 'huggingface' ? show('hf-config') : hide('hf-config');
+    }
+
+    async function loadOllamaModels(selectedModel) {
+      const sel = document.getElementById('ollama_model');
+      const statusEl = document.getElementById('ollama-status');
+      try {
+        const res = await fetch('/api/settings/ollama/models');
+        const data = await res.json();
+        if (data.error || !data.models.length) {
+          sel.innerHTML = '<option value="">No models found — is Ollama running?</option>';
+          statusEl.textContent = data.error ? 'Error: ' + data.error : 'Ollama not reachable';
+          statusEl.className = 'text-xs mt-1 text-amber-400';
+          return;
+        }
+        sel.innerHTML = data.models.map(m =>
+          `<option value="${m}" ${m === selectedModel ? 'selected' : ''}>${m}</option>`
+        ).join('');
+        statusEl.textContent = `${data.models.length} model(s) available`;
+        statusEl.className = 'text-xs mt-1 text-green-400';
+      } catch (e) {
+        sel.innerHTML = '<option value="">Could not connect to Ollama</option>';
+        statusEl.textContent = 'Connection failed';
+        statusEl.className = 'text-xs mt-1 text-red-400';
+      }
+    }
+
+    function selectOllamaModel(m) {
+      const sel = document.getElementById('ollama_model');
+      if (![...sel.options].find(o => o.value === m)) {
+        sel.innerHTML += `<option value="${m}">${m}</option>`;
+      }
+      sel.value = m;
+    }
+
+    function selectHFModel(m) {
+      document.getElementById('hf_model').value = m;
+    }
+
+    async function saveSettings() {
+      const body = {
+        backend: currentBackend,
+        ollama_base_url: document.getElementById('ollama_base_url').value,
+        ollama_model: document.getElementById('ollama_model').value,
+        hf_model: document.getElementById('hf_model').value,
+        hf_use_local: document.getElementById('hf_use_local').checked,
+        ba_model: document.getElementById('ba_model').value,
+        architect_model: document.getElementById('architect_model').value,
+        dev_model: document.getElementById('dev_model').value,
+        qa_model: document.getElementById('qa_model').value,
+      };
+      const tok = document.getElementById('hf_token').value;
+      if (tok) body.hf_token = tok;
+
+      await fetch('/api/settings', { method: 'PATCH', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+      closeSettings();
+      checkOllamaStatus();
+    }
+
+    async function checkOllamaStatus() {
+      try {
+        const cfg = await (await fetch('/api/settings')).json();
+        const dot = document.getElementById('ollama-dot');
+        const label = document.getElementById('ollama-label');
+
+        if (cfg.backend === 'huggingface') {
+          dot.style.background = '#d29922';
+          label.textContent = 'HuggingFace';
+          return;
+        }
+
+        const res = await fetch('/api/settings/ollama/status');
+        const { running } = await res.json();
+        dot.style.background = running ? 'var(--green)' : 'var(--red)';
+        const model = cfg.ollama_model || 'ollama';
+        label.textContent = running ? model : 'Ollama offline';
+      } catch (e) {}
+    }
+
+    async function populateModelDatalist() {
+      try {
+        const res = await fetch('/api/settings/ollama/models');
+        const data = await res.json();
+        const list = document.getElementById('available-models');
+        if (list && data.models) {
+          list.innerHTML = data.models.map(m => `<option value="${m}"></option>`).join('');
+        }
+        if (data.models && data.models.length >= 2) {
+          document.getElementById('compare-model-a').value = data.models[0];
+          document.getElementById('compare-model-b').value = data.models[1];
+        }
+      } catch (e) {}
+    }
+
+    loadProjects();
+    checkOllamaStatus();
+    populateModelDatalist();
+    updateFeedbackCount();
+    setInterval(checkOllamaStatus, 30000);
+  </script>
+</body>
+</html>
